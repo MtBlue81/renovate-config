@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 6am on Monday"],
+  "labels": ["renovate"],
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 8,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on Monday"],
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "devDependencies は automerge（ビルドツール・型定義のみ）",
+      "matchDepTypes": ["devDependencies"],
+      "automerge": true
+    },
+    {
+      "description": "ランタイム依存の patch / minor は automerge（npm + Cargo 共通）",
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchDepTypes": ["dependencies", "build-dependencies"],
+      "automerge": true
+    },
+    {
+      "description": "メジャー更新は手動レビュー",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major-update"]
+    },
+    {
+      "description": "GitHub Actions は digest pin しない（rebase で SHA 衝突するため）",
+      "matchDepTypes": ["action"],
+      "rebaseWhen": "never",
+      "pinDigests": false
+    },
+    {
+      "description": "サードパーティ Action のみ digest pin（公式 actions/* は除外）",
+      "matchDepTypes": ["action"],
+      "pinDigests": true,
+      "matchPackageNames": ["!actions/{/,}**"]
+    }
+  ]
+}
