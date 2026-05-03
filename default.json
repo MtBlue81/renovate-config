@@ -11,19 +11,22 @@
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on Monday"],
-    "automerge": true
+    "automerge": true,
+    "dependencyDashboardApproval": false
   },
   "packageRules": [
     {
       "description": "devDependencies は automerge（ビルドツール・型定義のみ）",
       "matchDepTypes": ["devDependencies"],
-      "automerge": true
+      "automerge": true,
+      "dependencyDashboardApproval": false
     },
     {
       "description": "ランタイム依存の patch / minor は automerge（npm + Cargo 共通）",
       "matchUpdateTypes": ["patch", "minor"],
       "matchDepTypes": ["dependencies", "build-dependencies"],
-      "automerge": true
+      "automerge": true,
+      "dependencyDashboardApproval": false
     },
     {
       "description": "メジャー更新は手動レビュー",
@@ -42,6 +45,11 @@
       "matchDepTypes": ["action"],
       "pinDigests": true,
       "matchPackageNames": ["!actions/{/,}**"]
+    },
+    {
+      "description": "pin は approval なし",
+      "matchUpdateTypes": ["pin"],
+      "dependencyDashboardApproval": false
     }
   ]
 }
